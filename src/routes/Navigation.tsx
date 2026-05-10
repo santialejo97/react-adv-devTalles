@@ -1,33 +1,37 @@
 import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom'
 import logo from '../logo.svg'
-import { LazyPage1, LazyPage2, LazyPage3 } from '../01-lazyload/pages'
+import { route } from './routes';
+import { Suspense } from 'react';
 
 
 export const Navigation = () => {
   return (
-    <Router>
-      <div className="main-layout">
-        <nav>
-          <img src={logo} alt="React Logo" />
-          <ul>
-            <li>
-              <NavLink to="/lazy1" className={({ isActive }) => isActive ? 'nav-active' : ''}>LazyPage1</NavLink>
-            </li>
-            <li>
-              <NavLink to="/lazy2" className={({ isActive }) => isActive ? 'nav-active' : ''}>LazyPage2</NavLink>
-            </li>
-            <li>
-              <NavLink to="/lazy3" className={({ isActive }) => isActive ? 'nav-active' : ''}>LazyPage3</NavLink>
-            </li>
-          </ul>
-        </nav>
+    <Suspense >
 
-        <Routes>
-          <Route path="/lazy1" element={<LazyPage1 />} />
-          <Route path="/lazy2" element={<LazyPage2 />} />
-          <Route path="/lazy3" element={<LazyPage3 />} />
-        </Routes>
-      </div>
-    </Router>
+      <Router>
+        <div className="main-layout">
+          <nav>
+            <img src={logo} alt="React Logo" />
+            <ul>
+              {
+                route.map(({ name, to }) => (
+                  <li key={to}>
+                    <NavLink to={to} className={({ isActive }) => isActive ? 'nav-active' : ''}>{name}</NavLink>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+
+          <Routes>
+            {
+              route.map(({ path, Component }) => (
+                <Route key={path} path={path} element={<Component />} />
+              ))
+            }
+          </Routes>
+        </div>
+      </Router>
+    </Suspense>
   )
 }
