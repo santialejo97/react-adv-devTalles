@@ -1,14 +1,15 @@
-import { JSX, ReactElement } from "react";
-
-export interface Props {
-  product: ProductProps;
-  children?: ReactElement | ReactElement[];
-}
+import { JSX } from "react";
+import type { ProductCardProps } from "../components/ProductCard";
+import {
+  ProductImageProps,
+  ProductTitleProps,
+  Props as ProductButtonsComponentProps,
+} from "../components";
 
 export interface ProductProps {
   id: string;
-  title: string;
   img?: string;
+  title: string;
 }
 
 export interface ProductButtonsProps {
@@ -24,8 +25,8 @@ export interface ProductContextProps extends Pick<
 }
 
 export interface ProductCardHOCProps {
-  ({ children, product }: Props): JSX.Element;
-  Title: ({ title }: { title?: string }) => JSX.Element;
-  Image: ({ img }: { img?: string | undefined }) => JSX.Element;
-  Buttons: () => JSX.Element;
+  ({ children, product }: ProductCardProps): JSX.Element;
+  Buttons: (Props: ProductButtonsComponentProps) => JSX.Element;
+  Image: (Props: ProductImageProps) => JSX.Element;
+  Title: (Props: ProductTitleProps) => JSX.Element;
 }
