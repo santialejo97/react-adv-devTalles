@@ -30,3 +30,12 @@ export interface ProductCardHOCProps {
   Image: (Props: ProductImageProps) => JSX.Element;
   Title: (Props: ProductTitleProps) => JSX.Element;
 }
+
+export interface OnChangeArgs {
+  product: ProductProps;
+  count: number;
+}
+
+export interface ProductInCard extends ProductProps {
+  count: number;
+}
