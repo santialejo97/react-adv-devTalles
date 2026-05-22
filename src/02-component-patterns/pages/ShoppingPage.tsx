@@ -1,15 +1,15 @@
 
 import { ProductButtons, ProductCard, ProductImage, ProductTitle } from "../components"
 import "../styles/custom-style.css";
-import { useShopping } from "../hooks/useShopping";
+
 import { products } from "../data/products";
 
-
+const product = products[0]
 
 
 export const ShoppingPage = () => {
 
-    const { onProductCountChange, shoppingCard } = useShopping()
+
 
     return (
         <div >
@@ -22,43 +22,37 @@ export const ShoppingPage = () => {
                 flexWrap: 'wrap'
             }}>
 
-                {
-                    products.map(product => (
-
-                        <ProductCard
-                            key={product.id}
-                            product={product}
-                            className="bg-dark text-white"
-                            onChange={(event) => onProductCountChange(event)}
-                            value={shoppingCard ? shoppingCard[product.id]?.count : 0}
-                        >
-                            <ProductImage className="custom-image" />
-                            <ProductTitle className="text-white" />
-                            <ProductButtons className="custom-buttons" />
-                        </ProductCard>
-                    ))
-                }
-
-                <div className="shopping-cart">
-
+                <ProductCard
+                    key={product.id}
+                    product={product}
+                    className="bg-dark text-white"
+                    initialValues={{
+                        count: 4,
+                        maxCount: 10
+                    }}
+                >
                     {
-                        shoppingCard && Object.entries(shoppingCard).flatMap(([key, product]) =>
-                        (
-                            <ProductCard
-                                product={product}
-                                className="bg-dark text-white"
-                                style={{ width: '100px' }}
-                                key={key}
-                                value={product.count}
-                                onChange={onProductCountChange}
-                            >
+                        ({ reset, isMaxCountReached, count, increaseBy }) => (
+                            <>
                                 <ProductImage className="custom-image" />
+                                <ProductTitle className="text-white" />
                                 <ProductButtons className="custom-buttons" />
-                            </ProductCard>
-                        ))
 
+                                <button onClick={reset}>Reset</button>
+                                <button onClick={() => increaseBy(-2)}>-2</button>
+                                {
+                                    !isMaxCountReached && (
+                                        <button onClick={() => increaseBy(2)}>+2</button>
+                                    )
+                                }
+
+                                <span>{count}</span>
+
+                            </>
+                        )
                     }
-                </div>
+                </ProductCard>
+
 
             </div>
 
